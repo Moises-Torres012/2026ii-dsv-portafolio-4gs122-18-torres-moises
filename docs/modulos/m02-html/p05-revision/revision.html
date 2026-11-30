@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<!-- =====================================================================
+     Informe de revisión de ConSentidos
+     Práctica 5 · Secciones 2.10 y 2.11 de la Unidad 2.
+     Archivo base: completa las partes marcadas con comentarios y pon la
+     fecha real de tu revisión en los dos elementos time.
+     ===================================================================== -->
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Paso 4: aquí va la misma política de seguridad que en las demás páginas -->
+  <meta name="description"
+        content="Informe de revisión de seguridad y calidad del sitio de la Clínica Veterinaria ConSentidos.">
+  <meta name="author" content="Moisés Torres">
+  <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self';
+               script-src 'self';
+               style-src 'self' https://fonts.googleapis.com;
+               font-src https://fonts.gstatic.com;
+               img-src 'self';
+               media-src 'self';
+               object-src 'self';
+               frame-src 'self' https://www.openstreetmap.org;
+               base-uri 'self';
+               form-action 'self'">
+  <title>Informe de revisión | Clínica Veterinaria ConSentidos</title>
+  <link rel="icon" href="assets/img/logo-consentidos.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/consentidos.css">
+</head>
+
+<body>
+  <a href="#contenido">Saltar al contenido</a>
+
+  <header id="inicio">
+    <img src="assets/img/logo-consentidos.svg" alt="" width="64" height="64">
+
+    <hgroup>
+      <h1>Informe de revisión</h1>
+      <p>Seguridad y calidad del sitio</p>
+    </hgroup>
+
+    <!-- Tus datos: siempre arriba, nunca en el pie -->
+    <p>
+      Moisés Torres<br>
+      4GS122-18
+    </p>
+  </header>
+
+  <nav aria-label="Navegación del sitio">
+    <h2>El sitio</h2>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="componentes.html">Guía de componentes</a></li>
+      <li><a href="tarifas.html">Tarifas</a></li>
+      <li><a href="cita.html">Solicitar cita</a></li>
+      <li><a href="paginas/test.html">Página de prueba</a></li>
+    </ul>
+  </nav>
+
+    <main id="contenido">
+
+    <p>
+      Revisión del sitio completo, hecha el
+      <time datetime="2026-11-30">30 de noviembre de 2026</time>. Se
+      comprobaron las seis páginas publicadas y este informe.
+    </p>
+
+    <!-- =================================================================
+         1. LA POLÍTICA DE SEGURIDAD DE CONTENIDOS
+         ================================================================= -->
+    <section id="csp">
+      <h2>Política de seguridad de contenidos</h2>
+
+      <p>
+        Todas las páginas declaran la misma política en una etiqueta <code>meta</code>. Se empezó por la regla restrictiva <code>default-src 'self'</code> y se abrió cada directiva únicamente cuando la consola del navegador mostró un recurso legítimo bloqueado.
+      </p>
+
+      <div tabindex="0" role="region" aria-labelledby="cap-csp">
+        <table>
+          <caption id="cap-csp">Directivas de la política y por qué están</caption>
+          <thead>
+            <tr>
+              <th scope="col">Directiva</th>
+              <th scope="col">Valor</th>
+              <th scope="col">Por qué</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>default-src</code></th>
+              <td><code>'self'</code></td>
+              <td>Regla por defecto: solo permite cargar recursos del propio sitio.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>script-src</code></th>
+              <td><code>'self'</code></td>
+              <td>Permite los scripts propios (<code>componentes.js</code> y <code>cita.js</code>) y rechaza código en línea.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>style-src</code></th>
+              <td><code>'self' https://googleapis.com</code></td>
+              <td>Permite la hoja de estilos local y la importación de tipografías desde Google Fonts.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>font-src</code></th>
+              <td><code>https://gstatic.com</code></td>
+              <td>Autoriza el servidor desde donde Google entrega los archivos de fuente.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>img-src</code>, <code>media-src</code>, <code>object-src</code></th>
+              <td><code>'self'</code></td>
+              <td>Permite las imágenes, audios, videos y el documento PDF alojados en la carpeta local <code>assets/</code>.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>frame-src</code></th>
+              <td><code>'self' https://openstreetmap.org</code></td>
+              <td>Autoriza la carga del mapa interactivo de OpenStreetMap dentro del <code>iframe</code>.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>base-uri</code>, <code>form-action</code></th>
+              <td><code>'self'</code></td>
+              <td>Restringe la etiqueta <code>&lt;base&gt;</code> y el destino de envío de los formularios al mismo dominio.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        La directiva <code>frame-ancestors</code> (que previene ataques de <em>clickjacking</em>) no está activa en este sitio porque solo funciona cuando se envía como una cabecera HTTP desde el servidor, y el alojamiento estático de GitHub Pages no permite configurar cabeceras personalizadas.
+      </p>
+    </section>
+
+    <!-- =================================================================
+         2. LA LISTA DE VERIFICACIÓN DE LA SECCIÓN 2.11.4
+         ================================================================= -->
+    <section id="verificacion">
+      <h2>Lista de verificación</h2>
+
+      <div tabindex="0" role="region" aria-labelledby="cap-verificacion">
+        <table>
+          <caption id="cap-verificacion">Comprobaciones en las siete páginas</caption>
+          <thead>
+            <tr>
+              <th scope="col">Comprobación</th>
+              <th scope="col">Resultado</th>
+              <th scope="col">Observación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Validan sin errores en validator.w3.org</th>
+              <td>Cumple</td>
+              <td>Las siete páginas pasaron la validación sin errores de marcado HTML.</td>
+            </tr>
+            <tr>
+              <th scope="row">Un solo <code>h1</code> y jerarquía sin saltos</th>
+              <td>Cumple</td>
+              <td>Cada documento mantiene un encabezado principal único y niveles ordenados.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>alt</code> en las imágenes y <code>title</code> en los <code>iframe</code></th>
+              <td>Cumple</td>
+              <td>Todas las imágenes tienen texto alternativo y se añadió <code>aria-label</code> al <code>object</code> del PDF.</td>
+            </tr>
+            <tr>
+              <th scope="row">Cada control con <code>label</code> y <code>name</code></th>
+              <td>Cumple</td>
+              <td>Todos los campos del formulario en <code>cita.html</code> están asociados correctamente.</td>
+            </tr>
+            <tr>
+              <th scope="row">Tablas con <code>caption</code> y <code>scope</code></th>
+              <td>Cumple</td>
+              <td>Las tablas de datos incluyen título descriptivo y alcance en sus encabezados.</td>
+            </tr>
+            <tr>
+              <th scope="row">Enlaces a otra pestaña con <code>rel="noopener noreferrer"</code></th>
+              <td>Cumple</td>
+              <td>Se verificó todo el proyecto para evitar riesgos de navegación en enlaces externos.</td>
+            </tr>
+            <tr>
+              <th scope="row">Recorrido completo con el teclado y foco visible</th>
+              <td>Cumple</td>
+              <td>El enlace «Saltar al contenido» recibe el primer foco y el recorrido con <code>Tab</code> es fluido.</td>
+            </tr>
+            <tr>
+              <th scope="row">Nombres en minúsculas y rutas que funcionan publicadas</th>
+              <td>Cumple</td>
+              <td>Todos los archivos y carpetas usan minúsculas sin espacios y cargan sin enlaces rotos.</td>
+            </tr>
+            <tr>
+              <th scope="row">Consola sin errores de la política</th>
+              <td>Cumple</td>
+              <td>En el sitio publicado no se bloquea ningún recurso legítimo (solo aparece el aviso local de Live Server).</td>
+            </tr>
+            <tr>
+              <th scope="row">Accesibilidad en Lighthouse</th>
+              <td>Cumple</td>
+              <td>Todas las páginas superaron los 90 puntos tras corregir el nombre accesible del PDF.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         3. LA DEMOSTRACIÓN DEL REQUIRED
+         ================================================================= -->
+    <section id="validacion-cliente">
+      <h2>La validación del navegador no protege</h2>
+
+      <p>
+        Al inspeccionar <code>cita.html</code> con las herramientas de desarrollo, se eliminó el atributo <code>required</code> del campo de correo y se modificó el valor de un campo <code>hidden</code>, logrando enviar el formulario con datos vacíos y alterados. Esto demuestra que las restricciones en HTML solo mejoran la experiencia del usuario, por lo que la validación real y obligatoria de seguridad debe hacerse siempre en el servidor.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <address>
+      <strong>Clínica Veterinaria ConSentidos</strong><br>
+      Avenida Central, Santiago de Veraguas, Panamá<br>
+      <a href="tel:+50799800000">+507 998-0000</a> |
+      <a href="mailto:citas@consentidos.example">citas@consentidos.example</a>
+    </address>
+
+    <p>
+      Última actualización:
+      <time datetime="2026-11-30">30 de noviembre de 2026</time>.
+    </p>
+
+    <p><a href="#inicio">Volver arriba</a></p>
+
+    <p>
+      <small>
+        &copy; 2026 Clínica Veterinaria ConSentidos. Proyecto académico del
+        curso Desarrollo de Software V, Universidad Tecnológica de Panamá,
+        Centro Regional de Veraguas. Los datos de contacto son ficticios.
+      </small>
+    </p>
+  </footer>
+</body>
+
+</html>
