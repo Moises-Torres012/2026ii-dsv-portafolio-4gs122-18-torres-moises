@@ -3,6 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" 
+    content="default-src 'self';
+    script-src 'self';
+    style-src 'self' https://googleapis.com;
+    font-src https://gstatic.com;
+    img-src 'self';
+    media-src 'self';
+    object-src 'self';
+    frame-src 'self' https://openstreetmap.org;
+    base-uri 'self';
+    form-action 'self'">
   <meta name="description" content="Página auxiliar de prueba para verificar rutas relativas en el sitio de ConSentidos.">
   <title>Página de prueba | Clínica Veterinaria ConSentidos</title>
   <link rel="icon" href="../assets/img/logo-consentidos.svg" type="image/svg+xml">
@@ -36,7 +47,7 @@
 
     <p><a href="../index.html">Volver al inicio del sitio</a></p>
   </main>
-
+  
   <footer>
     <p>Clínica Veterinaria ConSentidos &middot; Archivo auxiliar de rutas</p>
   </footer>
