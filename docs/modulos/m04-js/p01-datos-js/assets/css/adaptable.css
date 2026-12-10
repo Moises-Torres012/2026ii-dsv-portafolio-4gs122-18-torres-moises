@@ -1,0 +1,110 @@
+/* =====================================================================
+   adaptable.css — Diseño adaptable de ConSentidos
+   Desarrollo de Software V · Módulo III · Práctica 3 · ARCHIVO BASE
+
+   Cómo funciona
+   - Se enlaza DESPUÉS de consentidos.css, tema.css y maquetacion.css
+     en las seis páginas con cabecera. No redefine colores: usa los
+     tokens del tema.
+   - Está escrita con Mobile First: las reglas fuera de @media son las
+     del teléfono; las media queries (sintaxis de rangos) AÑADEN cambios
+     cuando hay más espacio.
+   - Solo CSS nativo, sin frameworks. No se usa !important.
+
+   Secciones
+   1. Menú del sitio con Flexbox y gap
+   2. Tarjetas de servicios con Grid (auto-fit + minmax)
+   3. Títulos con tipografía fluida (clamp)
+   4. Figura flotante: Mobile First con una media query de rango
+   5. Objetivos táctiles de al menos 24 × 24 px
+   ===================================================================== */
+
+/* ==========================================================================
+   1. Menú con Flexbox y gap (Paso 1)
+   ========================================================================== */
+body > nav > ul {
+  display: flex;
+  flex-wrap: wrap;        /* si no caben, pasan a otra línea */
+  gap: var(--e1);         /* separación en ambos ejes */
+}
+
+body > nav > ul > li + li {
+  margin-top: 0;          /* gap sustituye al margen: alineadas */
+}
+
+@media (width >= 60rem) {
+  body > nav > ul {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+}
+
+/* ==========================================================================
+   2. Tarjetas de servicios con Grid (Paso 2)
+   ========================================================================== */
+.servicios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: var(--e3);
+}
+
+.servicio {
+  padding: var(--e3);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background-color: var(--superficie);
+}
+
+.servicio > h3 {
+  margin-top: 0;
+}
+
+.servicio > p {
+  margin-bottom: 0;
+}
+
+#atencion .miniatura {
+  float: none;
+  width: 100%;
+  aspect-ratio: 4 / 3;    /* misma forma en las cuatro tarjetas */
+  margin: 0 0 var(--e2);
+}
+
+/* ==========================================================================
+   3. Títulos con tipografía fluida (Paso 3)
+   ========================================================================== */
+section > h2 {
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2rem);
+}
+
+/* ==========================================================================
+   4. La figura flotante con Mobile First (Paso 4)
+   ========================================================================== */
+.figura-flotante {
+  float: none;
+  width: min(100%, 14rem);
+  margin: 0 auto var(--e2);
+}
+
+@media (width >= 48em) {
+  .figura-flotante {
+    float: right;
+    width: min(40%, 14rem);
+    margin: 0 0 var(--e2) var(--e3); /* el margen, del lado del texto */
+  }
+}
+
+/* ==========================================================================
+   5. Reajuste y objetivos táctiles de 24 × 24 px (Paso 5)
+   ========================================================================== */
+body > footer p > a {
+  display: inline-block;  /* acepta alto mínimo y relleno */
+  min-height: 24px;
+  padding-block: 0.125rem;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: 1.5rem;          /* 24 px con la letra por defecto */
+  height: 1.5rem;
+}
