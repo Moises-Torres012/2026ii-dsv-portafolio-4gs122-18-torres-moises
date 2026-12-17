@@ -1,0 +1,130 @@
+/* =========================================
+   LABORATORIO 3 - TABLAS
+   Integrante C: Jorge Robles
+   Rama: Lab-03-Catagolos-css
+   ========================================= */
+
+/* ---------------------------------------------------------------------
+   1. Contenedor desplazable (div tabindex="0" role="region")
+      En el teléfono la tabla no cabe: el contenedor se desplaza en
+      horizontal y la página no. Como recibe el foco con Tab, su foco
+      debe verse (el de base.css ya lo cubre).
+   --------------------------------------------------------------------- */
+
+div[role="region"] {
+  overflow-x: auto;
+  margin-bottom: var(--e3);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background-color: var(--superficie);
+}
+
+/* ---------------------------------------------------------------------
+   2. Tabla, título y celdas
+   --------------------------------------------------------------------- */
+table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+}
+
+caption {
+  padding: var(--e2);
+  font-family: var(--fuente-titulo);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+th,
+td {
+  padding: var(--e1) var(--e2);
+  border-bottom: 1px solid var(--borde);
+  text-align: left;
+  vertical-align: top;
+}
+
+/* ---------------------------------------------------------------------
+   3. Encabezados de dos niveles y filas alternas
+      thead con el color de la cabecera del sitio; el encabezado común
+      (scope="colgroup") se centra sobre sus dos columnas.
+   --------------------------------------------------------------------- */
+thead th {
+  background-color: var(--cabecera-fondo);
+  color: var(--cabecera-texto);
+  vertical-align: bottom;
+}
+
+/* El encabezado común se centra sobre sus dos columnas y se separa
+   de los subencabezados con una línea */
+thead th[scope="colgroup"] {
+  text-align: center;
+  border-bottom: 1px solid var(--cabecera-texto);
+}
+
+/* Filas alternas: el color de --fila ya cumple contraste con el texto */
+tbody tr:nth-child(even) {
+  background-color: var(--fila);
+}
+
+/* ---------------------------------------------------------------------
+   4. Columna de títulos fija al desplazarse
+      position: sticky con left: 0 deja el título a la vista; necesita
+      fondo opaco para tapar las celdas que pasan por debajo.
+   --------------------------------------------------------------------- */
+tbody th[scope="row"] {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background-color: var(--superficie);
+  box-shadow: inset -1px 0 0 var(--borde);
+}
+
+tbody tr:nth-child(even) th[scope="row"] {
+  background-color: var(--fila);
+}
+
+/* ---------------------------------------------------------------------
+   5. Números y estados
+      Cantidades alineadas a la derecha con cifras del mismo ancho.
+      Los disponibles en 0 y las renovaciones agotadas tienen su dato
+      en el texto (0, 3 de 3): el color y el fondo solo lo realzan.
+   --------------------------------------------------------------------- */
+/* Cantidades: a la derecha y con cifras del mismo ancho */
+#catalogo tbody td:nth-child(n + 3),
+#mis-prestamos tbody td:last-child,
+tfoot td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sus encabezados siguen la misma alineación */
+#catalogo thead tr:first-child th:nth-child(3),
+#catalogo thead tr:first-child th:nth-child(4),
+#catalogo thead tr:last-child th,
+#mis-prestamos thead th:last-child {
+  text-align: right;
+}
+
+/* Estados: el dato ya está en el texto (0, 3 de 3); color y fondo solo lo realzan */
+.agotado {
+  background-color: color-mix(in srgb, var(--error) 14%, var(--superficie));
+  color: var(--error);
+  font-weight: 700;
+}
+
+.limite {
+  background-color: color-mix(in srgb, var(--acento) 30%, var(--superficie));
+  color: var(--tinta);
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------------
+   6. Pie de la tabla
+   --------------------------------------------------------------------- */
+tfoot th,
+tfoot td {
+  border-top: 2px solid var(--tinta);
+  border-bottom: 0;
+  font-weight: 700;
+}
