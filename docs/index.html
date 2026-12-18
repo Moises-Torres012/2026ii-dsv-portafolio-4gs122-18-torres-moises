@@ -25,10 +25,10 @@
       Borra este comentario cuando termines.
     -->
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Nombre Apellidos — Perfil</title>
+    <title>Moisés Torres — Perfil</title>
 
     <!-- CSS específico de esta página -->
-    <link rel="stylesheet" href="./assets/css/about-apellidos-nombre.css">
+    <link rel="stylesheet" href="./assets/css/about-torres-moises.css">
 
     <!-- Descripción breve (práctica de metadatos/SEO) -->
     <meta
@@ -51,8 +51,8 @@
           </div>
 
           <!-- EDITA: nombre y tagline -->
-          <h1 class="nombre">Nombre Apellidos</h1>
-          <p class="tagline">Estudiante de Desarrollo de Software · {{GRUPO}}-{{NN}}</p>
+          <h1 class="nombre">Moisés Torres</h1>
+          <p class="tagline">Estudiante de Desarrollo de Software · 4GS122-18</p>
         </div>
 
         <!-- Logos institucionales (no cambiar rutas) -->
@@ -72,15 +72,15 @@
       <aside class="sidebar">
         <figure class="perfil">
           <img
-            src="./assets/img/foto-apellidos-nombre-480.webp"
+            src="./assets/img/foto-torres-moises-480.webp"
             srcset="
-              ./assets/img/foto-apellidos-nombre-160.webp 160w,
-              ./assets/img/foto-apellidos-nombre-320.webp 320w,
-              ./assets/img/foto-apellidos-nombre-480.webp 480w,
-              ./assets/img/foto-apellidos-nombre-640.webp 640w
+              ./assets/img/foto-torres-moises-160.webp 160w,
+              ./assets/img/foto-torres-moises-320.webp 320w,
+              ./assets/img/foto-torres-moises-480.webp 480w,
+              ./assets/img/foto-torres-moises-640.webp 640w
             "
             sizes="(max-width: 700px) 128px, 160px"
-            alt="Nombre Apellidos, estudiante de LDGS UTP FISC Veraguas"
+            alt="Moisés Torres, estudiante de LDGS UTP FISC Veraguas"
             width="160"
             height="160"
             loading="lazy"
@@ -94,13 +94,13 @@
           <h2>Contacto</h2>
           <ul class="lista-contacto">
             <li>
-              <a href="mailto:{{EMAIL}}">{{EMAIL}}</a>
+              <a href="mailto:moises.torres@utp.ac.pa">moises.torres@utp.ac.pa</a>
             </li>
             <li>
-              <a target="_blank" rel="noopener noreferrer" href="{{LINKEDIN}}">LinkedIn</a>
+              <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/moises-torres">LinkedIn</a>
             </li>
             <li>
-              <a target="_blank" rel="noopener noreferrer" href="{{GITHUB}}">GitHub</a>
+              <a target="_blank" rel="noopener noreferrer" href="https://github.com/Moises-Torres012">GitHub</a>
             </li>
             <li>
               <a href="./modulos/index.html">Mis entregas del curso</a>
@@ -153,24 +153,42 @@
       <main class="contenido">
         <section class="resumen card">
           <h2>Acerca de mí</h2>
-          <p>{{RESUMEN_BREVE_ELEVATOR_PITCH}}</p>
+          <p>Soy estudiante de la Licenciatura en Desarrollo y Gestión de
+            Software en la UTP (FISC, Centro Regional de Veraguas). Me apasiona
+            construir aplicaciones web end-to-end con foco en calidad,
+            accesibilidad y buenas prácticas de control de versiones.</p>
         </section>
 
         <!-- Duplica <article.proyecto> por cada proyecto -->
         <section class="proyectos card">
           <h2>Proyectos destacados</h2>
           <div class="proyectos-flex">
+            
+            <!-- Proyecto 1: Clínica Veterinaria ConSentidos -->
             <article class="proyecto">
               <header class="proyecto-head">
-                <h3>{{NOMBRE_PROYECTO}}</h3>
+                <h3>Clínica Veterinaria ConSentidos</h3>
                 <div class="proyecto-links">
-                  <a target="_blank" rel="noopener noreferrer" href="{{URL_GITHUB}}">Código</a>
-                  <a target="_blank" rel="noopener noreferrer" href="{{URL_DEMO}}">Demo</a>
+                  <a target="_blank" rel="noopener noreferrer" href="https://github.com">Código</a>
+                  <a target="_blank" rel="noopener noreferrer" href="./modulos/m04-js/p04-modulos/presupuesto.html">Demo</a>
                 </div>
               </header>
-              <p>{{DESCRIPCION_PROYECTO}}</p>
-              <p class="rol"><strong>Rol:</strong> {{ROL}}</p>
-              <p class="tech"><strong>Tecnologías:</strong> {{TECNOLOGIAS}}</p>
+              <p>Plataforma web integral y cotizador interactivo de servicios veterinarios. Desarrollado de forma progresiva desde la estructura semántica y el tema visual hasta la carga asíncrona de datos y arquitectura en módulos ES.</p>
+              <p class="rol"><strong>Rol:</strong> Desarrollador Front-End (Proyecto individual)</p>
+              <p class="tech"><strong>Tecnologías:</strong> HTML5, CSS3, JavaScript (ES Modules, Fetch API), Git/GitHub Pages</p>
+            </article>
+            <!-- Proyecto 2: Biblioteca Universitaria (Laboratorio Colaborativo) -->
+            <article class="proyecto">
+              <header class="proyecto-head">
+                <h3>Portal de Biblioteca Universitaria</h3>
+                <div class="proyecto-links">
+                  <a target="_blank" rel="noopener noreferrer" href="https://github.com/Moises-Torres012/2026ii-dsv-lab02-4gs122-eq04">Código</a>
+                  <a target="_blank" rel="noopener noreferrer" href="./modulos/m02-html/lab02-biblioteca/index.html">Demo</a>
+                </div>
+              </header>
+              <p>Sitio web informativo y catálogo accesible para biblioteca académica, construido en equipo bajo estándares W3C, navegación por teclado y políticas de seguridad CSP.</p>
+              <p class="rol"><strong>Rol:</strong> Integrante A — Arquitectura base, portada y coordinación de ramas</p>
+              <p class="tech"><strong>Tecnologías:</strong> HTML5 semántico, CSS3, Git/GitHub (Flujo por ramas), Accesibilidad Web</p>
             </article>
           </div>
         </section>
@@ -180,9 +198,9 @@
           <ul class="timeline">
             <li>
               <div class="item">
-                <h3>{{CARGO}} — {{ORGANIZACION}}</h3>
-                <span class="meta">{{FECHA}}</span>
-                <p>{{RESPONSABILIDADES_LOGROS}}</p>
+                <h3>Asistente de Laboratorio — FISC UTP Veraguas</h3>
+                <span class="meta">Mar 2024 – Actual</span>
+                <p>Apoyo en entornos de desarrollo y resolución de incidencias en aulas.</p>
               </div>
             </li>
           </ul>
@@ -193,7 +211,7 @@
           <ul class="listado-simple">
             <li>
               <strong>Licenciatura en Desarrollo y Gestión de Software</strong>
-              — UTP, Centro Regional de Veraguas ({{ANIO_INICIO}}–{{ANIO_FIN}})
+              — UTP, Centro Regional de Veraguas (2023–2027, estimado)
             </li>
           </ul>
         </section>
@@ -201,15 +219,18 @@
         <section class="certificaciones card">
           <h2>Certificaciones y Cursos</h2>
           <ul class="listado-simple">
-            <li>{{CERTIFICACION_1}}</li>
-            <li>{{CURSO_1}}</li>
+            <li><strong>Responsive Web Design</strong> — freeCodeCamp (HTML5, CSS3 y accesibilidad web)</li>
+            <li><strong>Control de versiones con Git y GitHub</strong> — Curso práctico de flujo de trabajo colaborativo</li>
+            <li><strong>JavaScript Moderno (ES6+)</strong> — Manipulación del DOM, Fetch API y arquitectura modular</li>
           </ul>
         </section>
 
         <section class="extra card">
           <h2>Logros · Artículos · Intereses</h2>
           <ul class="listado-simple">
-            <li>{{LOGRO_O_ARTICULO}}</li>
+            <li><strong>Proyecto integral ConSentidos:</strong> Desarrollo completo de una plataforma web veterinaria accesible, adaptable y modularizada en JavaScript.</li>
+            <li><strong>Desarrollo colaborativo:</strong> Implementación de flujos de trabajo en equipo mediante ramas y Pull Requests en GitHub.</li>
+            <li><strong>Intereses técnicos:</strong> Accesibilidad web (WCAG), arquitectura front-end limpia, rendimiento web y diseño centrado en el usuario.</li>
           </ul>
         </section>
       </main>
